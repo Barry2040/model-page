@@ -22,6 +22,9 @@ class Build(unittest.TestCase):
         self.assertIn('deskmount groesse', page)
         self.assertIn('data-v="desk mount"', page)
         self.assertIn('Intro &amp; more.', page)
+        english = page.split('<main id="en"')[1].split('</main>')[0]
+        for word in ('Kopieren', 'Beschreibung', 'Titel', 'Tags für'):
+            self.assertNotIn(word, english)
         self.assertEqual(page.count('makerworld.com/en/exclusive-model-policy'), 2)
 
     def test_bad(self):

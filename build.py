@@ -64,38 +64,47 @@ EXCL={'de':'''<details><summary>MakerWorld Exklusiv: vor dem Upload auf mehreren
 <li><strong>If you break the rules:</strong> you lose the exclusive points, and repeated cases can lead to a ban.</li>
 </ul>
 <p>As of 2026-12-25, without guarantee. The <a href="https://makerworld.com/en/exclusive-model-policy">agreement</a> applies, together with the <a href="https://wiki.bambulab.com/en/makerworld/tutorials/exclusive-model-guideline">guideline</a>.</p></details>'''}
-def sec(k,name):
-    d=D[k]; r=EXCL[k]
-    for i,(lab,v) in enumerate((('Titel',d['t']),('Kurzbeschreibung (Printables: Summary)',d['s']),('Tags für Printables',ptags(d['g'])))):
-        r+=f'<section><div class="h"><h3>{lab}</h3><button data-c="{k}{i}">Kopieren</button></div><div class="box" id="{k}{i}">{html.escape(v,quote=False)}</div></section>'
+UI={'de':dict(title='Upload-Texte für MakerWorld und Printables',intro='Sprache wählen, Feld kopieren, im Portal mit Strg+V einfügen. Überschriften, Listen und Fettdruck kommen mit.',
+ t='Titel',s='Kurzbeschreibung (Printables: Summary)',p='Tags für Printables',m='Tags für MakerWorld',mh='Tag anklicken, bei MakerWorld einfügen, Enter drücken. Benutzte Tags werden grau.',
+ b='Beschreibung',copy='Kopieren',rich='Formatiert kopieren',ok='Kopiert',fail='Markiert: Strg+C drücken'),
+'en':dict(title='Upload texts for MakerWorld and Printables',intro='Choose a language, copy a field and paste it on the site with Ctrl+V. Headings, lists and bold text are kept.',
+ t='Title',s='Summary',p='Tags for Printables',m='Tags for MakerWorld',mh='Click a tag, paste it on MakerWorld, press Enter. Used tags turn grey.',
+ b='Description',copy='Copy',rich='Copy with formatting',ok='Copied',fail='Selected: press Ctrl+C')}
+def sec(k):
+    d=D[k]; u=UI[k]; r=EXCL[k]
+    for i,(lab,v) in enumerate(((u['t'],d['t']),(u['s'],d['s']),(u['p'],ptags(d['g'])))):
+        r+=f'<section><div class="h"><h2>{lab}</h2><button data-c="{k}{i}">{u["copy"]}</button></div><div class="box" id="{k}{i}">{html.escape(v,quote=False)}</div></section>'
     chips=''.join(f'<button class="tag" data-v="{html.escape(t.strip())}">{html.escape(t.strip())}</button>' for t in d['g'].split(','))
-    r+=f'<section><h3>Tags für MakerWorld</h3><p>Tag anklicken, bei MakerWorld einfügen, Enter drücken. Benutzte Tags werden grau.</p><div class="tags">{chips}</div></section>'
-    r+=f'<section><div class="h"><h3>Beschreibung</h3><button data-c="{k}b" data-rich>Formatiert kopieren</button></div><div class="box text" id="{k}b">{d["b"]}</div></section>'
-    return f'<main id="{k}" lang="{k}"{"" if k=="en" else " hidden"}>{r}</main>'
+    r+=f'<section><h2>{u["m"]}</h2><p>{u["mh"]}</p><div class="tags">{chips}</div></section>'
+    r+=f'<section><div class="h"><h2>{u["b"]}</h2><button data-c="{k}b" data-rich>{u["rich"]}</button></div><div class="box text" id="{k}b">{d["b"]}</div></section>'
+    return f'<main id="{k}" lang="{k}" data-ok="{u["ok"]}" data-fail="{u["fail"]}" hidden><h1>{u["title"]}</h1><p>{u["intro"]}</p>{r}</main>'
 page='''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Upload-Texte: MakerWorld und Printables</title>
 <style>
 body{font:16px/1.55 "Segoe UI",sans-serif;color:#1d252c;background:#eef1f4;margin:0}
-header,main{max-width:780px;margin:auto;padding:24px 20px}main{padding-top:0}[hidden]{display:none}
-h1{font-size:26px;margin:0 0 8px}h3{font-size:15px;margin:0}
+nav,main{max-width:780px;margin:auto;padding:20px}[hidden]{display:none}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:15px;margin:0}main>p{margin:0 0 18px}
 button{font:600 14px "Segoe UI",sans-serif;padding:9px 16px;border:1px solid #2f5673;border-radius:6px;background:#2f5673;color:#fff;cursor:pointer}
 button:hover{background:#234257}button:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
-nav button[aria-pressed=false]{background:#fff;color:#2f5673}nav{display:flex;gap:8px;margin-top:16px}
+nav button[aria-pressed=false]{background:#fff;color:#2f5673}nav{display:flex;gap:8px;padding-bottom:0}
 section{margin-bottom:22px}section>p{margin:4px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#fff;color:#2f5673}.tag:hover{background:#dfe8ee}.tag.used{background:#d5dade;color:#56616a;border-color:#a9b3bb}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .box{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;overflow-wrap:anywhere}.text h2{font-size:19px;margin:22px 0 6px}
 details{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;margin-bottom:22px}summary{cursor:pointer;font-weight:600}a{color:#2f5673}
 </style></head><body>
-<header><h1>Upload-Texte für MakerWorld und Printables</h1>
-Sprache wählen, Feld kopieren, im Portal mit Strg+V einfügen. Überschriften, Listen und Fettdruck kommen mit.
-<nav><button data-l="en" aria-pressed="true">Englisch</button><button data-l="de" aria-pressed="false">Deutsch</button></nav></header>
-'''+sec('en','')+sec('de','')+'''
+<nav><button data-l="en">English</button><button data-l="de">Deutsch</button></nav>
+'''+sec('en')+sec('de')+'''
 <script>
+const show=l=>{
+  document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==l);
+  document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l));
+  document.documentElement.lang=l; document.title=document.querySelector('#'+l+' h1').textContent;
+};
+show(navigator.language.startsWith('de')?'de':'en');
 document.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.l){
-    document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==b.dataset.l);
-    document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b)); return;
+    show(b.dataset.l); return;
   }
   const v=b.dataset.v, el=v?b:document.getElementById(b.dataset.c), old=b.dataset.t||(b.dataset.t=b.textContent);
   // copy event instead of the clipboard API: works from file:// and keeps page styles out
@@ -105,7 +114,7 @@ document.addEventListener('click',e=>{
   const ok=document.execCommand('copy'); document.removeEventListener('copy',h);
   if(v&&ok){b.classList.add('used');return}
   if(!ok) getSelection().selectAllChildren(el);
-  b.textContent=ok?'Kopiert':'Markiert: Strg+C drücken'; setTimeout(()=>b.textContent=old,1800);
+  const m=b.closest('main').dataset; b.textContent=ok?m.ok:m.fail; setTimeout(()=>b.textContent=old,1800);
 });
 </script></body></html>'''
 o=F/'Texte_zum_Kopieren.html'; o.write_text(page,encoding='utf-8'); print('OK',o)

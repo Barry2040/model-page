@@ -10,7 +10,7 @@ You send pictures of your model, or call the skill after building it in SolidCra
 - `Texte_zum_Kopieren.html`, a page with copy buttons for title, summary, tags and formatted description
 - if you want one, a sliced Bambu Studio 3MF with one plate per material. You choose from the printers selected in your Bambu Studio.
 
-The skill does not upload anything. The copy page itself is in German.
+The skill does not upload anything. The copy page switches completely between German and English.
 
 ## Requirements
 
