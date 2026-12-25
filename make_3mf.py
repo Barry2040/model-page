@@ -3,7 +3,7 @@
 Usage: python make_3mf.py job.json [folder for preview pictures]
        python make_3mf.py --printers             printers selected in Bambu Studio
        python make_3mf.py --profiles "<printer>" matching process and filament profiles
-Job format: see README.md and example/job.json. Paths are relative to the job file.
+Job format: see README.en.md and example/job.json. Paths are relative to the job file.
 Environment: BAMBU_STUDIO (program file), BAMBU_PROFILES (folder with machine, process, filament).
 """
 import functools, html, json, math, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile

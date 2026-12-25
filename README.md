@@ -1,87 +1,137 @@
-# modellseite
+<p align="center">
+  <img src="docs/banner.svg" alt="Model Page – Modellseiten für MakerWorld und Printables" width="100%">
+</p>
 
-A [Claude Code](https://claude.com/claude-code) skill that prepares a 3D model for upload to MakerWorld and Printables.
+<p align="center">
+  <b>Bilder vom 3D-Modell schicken, fertige Modellseite bekommen – auf Deutsch und Englisch.</b><br>
+  Ein Skill für <a href="https://claude.com/claude-code">Claude Code</a>: Beschreibung, Tags, Kopierseite und auf Wunsch ein fertig geslictes 3MF.
+</p>
 
-[Deutsch](#deutsch)
+<p align="center">
+  <a href="#-loslegen"><b>▶ Installieren und mit /model-page starten</b></a><br>
+  🇬🇧 <a href="README.en.md">English version</a>
+</p>
 
-You send pictures of your model, or call the skill after building it in SolidCraft. You get an `Upload` folder with:
+> [!WARNING]
+> **Vibe-coded:** Dieses Projekt ist mit KI-Unterstützung (Claude) im „Vibe Coding“ entstanden – im Gespräch, Schritt für Schritt.
+> Bei jedem Push laufen automatische Tests, trotzdem **kann es Fehler enthalten**. Lies die Texte durch und öffne das 3MF einmal in Bambu Studio, bevor du etwas veröffentlichst.
+> Fehler und Ideen gerne als [Issue](https://github.com/Barry2040/model-page/issues) melden.
 
-- a German and an English description, checked for length and equal structure
-- `Texte_zum_Kopieren.html`, a page with copy buttons for title, summary, tags and formatted description, and counters for the length limits
-- if you want one, a sliced Bambu Studio 3MF with one plate per material. You choose from the printers selected in your Bambu Studio.
+<p align="center">
+  <img src="docs/screenshot.png" alt="Die Kopierseite: Titel, Kurzbeschreibung, Tags und Beschreibung mit Kopierknöpfen und Zählern" width="100%">
+</p>
 
-The skill does not upload anything. The copy page switches completely between German and English.
+---
 
-## Requirements
+## ✨ Funktionen
 
-- Claude Code
-- Python 3.9 or newer, no extra packages
-- Bambu Studio, only for the 3MF
-
-Tested on Windows 11 with Python 3.13, Bambu Studio 2.9.1 and the profiles for the Bambu Lab A2L and A1. No test print was made. Printers with two nozzles are not supported. On other systems, set `BAMBU_STUDIO` to the program file and `BAMBU_PROFILES` to the folder that contains `machine`, `process` and `filament`. This is untested.
-
-## Install
-
-```
-git clone https://github.com/Barry2040/modellseite.git ~/.claude/skills/modellseite
-```
-
-Then type `/modellseite` in Claude Code.
-
-To set your own defaults, create `LOCAL.md` in the skill folder. Git ignores it. Example:
-
-```
-- Printer for the 3MF: Bambu Lab A1 0.4 nozzle.
-```
-
-## MakerWorld exclusive programs
-
-An exclusive model must not be available on any other site while it takes part, and models made with AI are excluded. See [EXCLUSIVE.md](EXCLUSIVE.md) before you upload to several sites.
-
-## Use the scripts without Claude
-
-```
-python build.py <Upload folder>
-python make_3mf.py job.json <preview folder>
-```
-
-`python make_3mf.py --printers` lists the printers selected in Bambu Studio. `python make_3mf.py --profiles "<printer>"` lists the process and filament profiles for one of them.
-
-`build.py` reads `Beschreibung_DE.md` and `Description_EN.md`. The format is in [SKILL.md](SKILL.md).
-
-`make_3mf.py` reads a job file such as [example/job.json](example/job.json). The STL files must be in print orientation. The example names STL files that are not included.
-
-| Field | Meaning |
+| | |
 |---|---|
-| `printer`, `process`, `filament` | Bambu Studio system profile names |
-| `bed` | Bed type, for example `Textured PEI Plate` |
-| `settings` | Bambu Studio settings, for all parts or for one part |
-| `count` | Number of copies, default 1 |
+| 📸 **Aus Bildern oder CAD** | Bilder schicken oder den Skill direkt nach dem Bauen in SolidCraft aufrufen. Fehlende Angaben fragt er nach, statt sie zu erfinden |
+| 🌍 **Zwei Sprachen** | Deutsche und englische Beschreibung mit gleichem Aufbau |
+| 📋 **Kopierseite** | Eine HTML-Datei mit Kopierknöpfen. Überschriften, Listen und Fettdruck bleiben beim Kopieren erhalten. Läuft offline |
+| 🔢 **Zähler** | Zeigt, wie viel Platz bei Titel, Kurzbeschreibung und Tags noch ist. Ist etwas zu lang, gibt es eine Fehlermeldung |
+| 🏷️ **Tags für beide Portale** | Printables: alle in einem Feld, mit Leerzeichen getrennt. MakerWorld: ein Knopf pro Tag |
+| 🖨️ **Fertiges 3MF** | *Optional.* Eine Platte pro Material, Einstellungen pro Teil, angeordnet und gesliced mit Bambu Studio. Du wählst aus den Druckern, die in deinem Bambu Studio hinterlegt sind |
+| 🔒 **Exklusiv-Hinweis** | Erklärt, was bei MakerWorld Exklusiv erlaubt ist, wenn du auch auf anderen Seiten hochladen willst |
+| 🙈 **Blick auf Privates** | Der Skill achtet auf Zimmer, Gesichter und Adressen in deinen Bildern und weist dich darauf hin |
 
-Check the 3MF in Bambu Studio before you publish it.
+Der Skill lädt nichts hoch. Das machst du selbst.
 
-## Tests
+## 🚀 Loslegen
+
+| Du brauchst | Wofür |
+|---|---|
+| [Claude Code](https://claude.com/claude-code) | für den Skill |
+| Python ab 3.9 | für die Kopierseite, ohne Zusatzpakete |
+| Bambu Studio | nur für das 3MF |
+
+**1. Installieren** (PowerShell, macOS- oder Linux-Terminal):
+
+```bash
+git clone https://github.com/Barry2040/model-page.git ~/.claude/skills/model-page
+```
+
+**2. Starten:** In Claude Code `/model-page` eingeben und Bilder dazugeben.
+
+**3. Hochladen:** `Upload/Texte_zum_Kopieren.html` öffnen, Felder kopieren, im Portal einfügen.
+
+> [!TIP]
+> Eigene Vorgaben, zum Beispiel deinen Drucker, schreibst du in eine Datei `LOCAL.md` im Skill-Ordner. Git ignoriert sie, sie bleibt auf deinem Rechner.
+> Beispiel: `- Printer for the 3MF: Bambu Lab A1 0.4 nozzle.`
+
+## 📦 Das bekommst du
+
+| Im Ordner `Upload` | Inhalt |
+|---|---|
+| `Beschreibung_DE.md`, `Description_EN.md` | die Texte |
+| `Texte_zum_Kopieren.html` | die Kopierseite |
+| STEP-Dateien | die Teile zum Bearbeiten, wenn das Modell als CAD vorliegt |
+| 3MF | *optional*, fertig gesliced |
+
+## 🖨️ 3MF mit Bambu Studio
+
+> [!NOTE]
+> Getestet unter Windows 11 mit Bambu Studio 2.9.1 und den Profilen für Bambu Lab A2L und A1. Ein Testdruck wurde nicht gemacht. Drucker mit zwei Düsen gehen nicht. macOS und Linux sind ungetestet.
+
+<details>
+<summary>Skripte ohne Claude benutzen <i>(aufklappen)</i></summary>
+
+```bash
+python build.py example
+python make_3mf.py --printers
+python make_3mf.py --profiles "Bambu Lab A1 0.4 nozzle"
+python make_3mf.py job.json vorschau
+```
+
+| Befehl | Was |
+|---|---|
+| `build.py <Ordner>` | baut die Kopierseite aus den beiden Textdateien. Fertige Beispieltexte liegen in [`example/`](example) |
+| `make_3mf.py --printers` | listet die Drucker, die in Bambu Studio ausgewählt sind |
+| `make_3mf.py --profiles "<Drucker>"` | listet passende Druck- und Filamentprofile |
+| `make_3mf.py job.json <Ordner>` | baut und sliced das 3MF, Vorschaubilder landen im Ordner |
+
+Die Job-Datei sieht aus wie [`example/job.json`](example/job.json). Die STL-Dateien darin sind nur Beispielnamen. Deine STLs müssen schon in Druckausrichtung liegen.
+
+| Feld | Bedeutung |
+|---|---|
+| `printer`, `process`, `filament` | Namen der Systemprofile aus Bambu Studio |
+| `bed` | Druckplatte, z. B. `Textured PEI Plate` |
+| `settings` | Einstellungen von Bambu Studio, für alle Teile oder pro Teil |
+| `count` | Anzahl, Standard 1 |
+
+Liegt Bambu Studio woanders, setzt du die Umgebungsvariablen `BAMBU_STUDIO` (Programmdatei) und `BAMBU_PROFILES` (Ordner mit `machine`, `process` und `filament`).
+
+</details>
+
+## 🔒 MakerWorld Exklusiv
+
+> [!IMPORTANT]
+> Solange ein Modell exklusiv ist, darf es auf keiner anderen Seite stehen, auch nicht auf Printables. Ganz oder teilweise mit KI erzeugte Modelle sind ausgeschlossen.
+
+Dauer, Voraussetzungen und ausgeschlossene Modelle stehen in [EXKLUSIV.md](EXKLUSIV.md).
+
+## 👩‍💻 Für Entwickler
+
+<details>
+<summary>Dateien und Tests <i>(aufklappen)</i></summary>
 
 ```
+SKILL.md              Anleitung, nach der Claude arbeitet
+build.py              prüft die Texte und baut die Kopierseite
+make_3mf.py           baut und sliced das 3MF mit Bambu Studio
+EXKLUSIV.md           Regeln für MakerWorld Exklusiv (EXCLUSIVE.md: Englisch)
+example/              Beispieltexte und Beispiel für eine Job-Datei
+docs/                 Banner und Screenshots
+test_model_page.py    Tests, brauchen kein Bambu Studio
+```
+
+```bash
 python -m unittest
 ```
 
-## Deutsch
+</details>
 
-Ein Skill für Claude Code, der ein 3D-Modell für den Upload bei MakerWorld und Printables vorbereitet.
+## 📄 Lizenz
 
-Du schickst Bilder deines Modells oder rufst den Skill nach dem Bauen in SolidCraft auf. Du bekommst einen Ordner `Upload` mit:
-
-- Beschreibung auf Deutsch und Englisch, geprüft auf Länge und gleichen Aufbau
-- `Texte_zum_Kopieren.html` mit Kopierknöpfen für Titel, Kurzbeschreibung, Tags und formatierte Beschreibung, dazu Zähler für die Längengrenzen
-- auf Wunsch einem fertig geslicten 3MF, eine Platte pro Material. Du wählst aus den Druckern, die in deinem Bambu Studio hinterlegt sind.
-
-Der Skill lädt nichts hoch. Installation: Befehl oben ausführen, dann in Claude Code `/modellseite` eingeben. Eigene Vorgaben wie den Drucker schreibst du in `LOCAL.md` im Skill-Ordner. Die Datei bleibt auf deinem Rechner.
-
-**MakerWorld Exklusiv:** Solange ein Modell teilnimmt, darf es auf keiner anderen Seite stehen, auch nicht auf Printables. Mit KI erzeugte Modelle sind ausgeschlossen. Details stehen in [EXKLUSIV.md](EXKLUSIV.md), eine Kurzfassung in der Kopierseite.
-
-Schau dir das 3MF vor dem Veröffentlichen in Bambu Studio an.
-
-## License
-
-[MIT](LICENSE). Not affiliated with Bambu Lab, MakerWorld, Printables or SolidCraft.
+[MIT](LICENSE). Kein offizielles Projekt von Bambu Lab, MakerWorld, Printables oder SolidCraft.

@@ -1,9 +1,9 @@
 ---
-name: modellseite
-description: Creates German and English model page texts for MakerWorld and Printables from pictures of a 3D model or from a model just built in SolidCraft, plus an HTML page with copy buttons and a sliced Bambu Studio 3MF. Use when the user sends photos or renders of a 3D model and wants a model description, upload texts, tags or a summary, or says "Modellseite" or "Modellbeschreibung".
+name: model-page
+description: Creates German and English model page texts for MakerWorld and Printables from pictures of a 3D model or from a model just built in SolidCraft, plus an HTML page with copy buttons and a sliced Bambu Studio 3MF. Use when the user sends photos or renders of a 3D model and wants a model description, upload texts, tags or a summary, or says "model page", "Modellseite" or "Modellbeschreibung".
 ---
 
-# Modellseite
+# Model page
 
 If `LOCAL.md` exists in this skill's folder, read it first: it holds the user's own defaults.
 

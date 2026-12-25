@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Model Page – model pages for MakerWorld and Printables">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f17"/>
+      <stop offset="1" stop-color="#2a1a10"/>
+    </linearGradient>
+    <g id="page">
+      <rect x="-10" y="-10" width="300" height="220" rx="16" fill="#3a404c"/>
+      <rect width="280" height="200" rx="9" fill="#1b1f27"/>
+      <rect x="20" y="20" width="44" height="8" rx="4" fill="#9ca3af"/><text x="74" y="29" font-size="11" fill="#fdba74" font-family="Consolas, monospace">37 / 50</text><rect x="222" y="14" width="38" height="20" rx="5" fill="#3a404c"/><rect x="20" y="38" width="240" height="20" rx="5" fill="#2b303a"/>
+      <rect x="20" y="72" width="72" height="8" rx="4" fill="#9ca3af"/><text x="102" y="81" font-size="11" fill="#fdba74" font-family="Consolas, monospace">102 / 119</text><rect x="222" y="66" width="38" height="20" rx="5" fill="#3a404c"/><rect x="20" y="90" width="240" height="20" rx="5" fill="#2b303a"/>
+      <rect x="20" y="124" width="92" height="8" rx="4" fill="#9ca3af"/><rect x="190" y="116" width="70" height="24" rx="6" fill="#f97316"/>
+      <rect x="20" y="148" width="240" height="38" rx="5" fill="#2b303a"/>
+      <rect x="32" y="158" width="150" height="6" rx="3" fill="#6b7280"/><rect x="32" y="171" width="108" height="6" rx="3" fill="#6b7280"/>
+    </g>
+    <g id="cube">
+      <path d="M0 -44 L40 -22 L0 0 L-40 -22Z" fill="#fdba74"/><path d="M-40 -22 L0 0 V44 L-40 22Z" fill="#f97316"/><path d="M40 -22 L0 0 V44 L40 22Z" fill="#c2410c"/>
+      <path d="M-40 -11 L0 11 L40 -11 M-40 0 L0 22 L40 0 M-40 11 L0 33 L40 11" stroke="#7c2d12" stroke-width="1.5" fill="none" opacity=".6"/>
+    </g>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+  <use href="#page" transform="translate(85 50) rotate(-4 140 100)"/>
+  <use href="#cube" transform="translate(368 214)"/>
+  <text x="450" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Model Page</text>
+  <text x="452" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#9ca3af">From the finished 3D model to its model page</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    <rect x="452" y="214" width="134" height="34" rx="17" fill="#7c2d12"/><text x="519" y="237" fill="#fed7aa">Claude Code</text>
+    <rect x="596" y="214" width="124" height="34" rx="17" fill="#7c2d12"/><text x="658" y="237" fill="#fed7aa">MakerWorld</text>
+    <rect x="730" y="214" width="112" height="34" rx="17" fill="#7c2d12"/><text x="786" y="237" fill="#fed7aa">Printables</text>
+    <rect x="852" y="214" width="66" height="34" rx="17" fill="#7c2d12"/><text x="885" y="237" fill="#fed7aa">3MF</text>
+    <rect x="928" y="214" width="92" height="34" rx="17" fill="#7c2d12"/><text x="974" y="237" fill="#fed7aa">DE · EN</text>
+  </g>
+</svg>
