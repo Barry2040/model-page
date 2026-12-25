@@ -78,7 +78,7 @@ Du schickst Bilder deines Modells oder rufst den Skill nach dem Bauen in SolidCr
 
 Der Skill lädt nichts hoch. Installation: Befehl oben ausführen, dann in Claude Code `/modellseite` eingeben. Eigene Vorgaben wie den Drucker schreibst du in `LOCAL.md` im Skill-Ordner. Die Datei bleibt auf deinem Rechner.
 
-**MakerWorld Exklusiv:** Solange ein Modell teilnimmt, darf es auf keiner anderen Seite stehen, auch nicht auf Printables. Mit KI erzeugte Modelle sind ausgeschlossen. Details stehen in [EXCLUSIVE.md](EXCLUSIVE.md) (Englisch), die Kurzfassung auf Deutsch in der Kopierseite.
+**MakerWorld Exklusiv:** Solange ein Modell teilnimmt, darf es auf keiner anderen Seite stehen, auch nicht auf Printables. Mit KI erzeugte Modelle sind ausgeschlossen. Details stehen in [EXKLUSIV.md](EXKLUSIV.md), eine Kurzfassung in der Kopierseite.
 
 Schau dir das 3MF vor dem Veröffentlichen in Bambu Studio an.
 

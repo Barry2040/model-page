@@ -1,5 +1,7 @@
 # MakerWorld exclusive programs
 
+[Deutsch](EXKLUSIV.md)
+
 Summary, not legal advice. Read on 2026-12-25. MakerWorld can change the rules without notice, so check the sources before you enroll:
 [Program agreement](https://makerworld.com/en/exclusive-model-policy), [Guideline](https://wiki.bambulab.com/en/makerworld/tutorials/exclusive-model-guideline).
 

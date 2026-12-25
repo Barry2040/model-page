@@ -65,7 +65,7 @@ Make a sliced 3MF with Bambu Studio. If Bambu Studio is not installed, skip this
 
 ## 5. Exclusive on MakerWorld or several sites
 
-Read `EXCLUSIVE.md`. Ask whether the model goes to several sites or into an exclusive program, unless the user has said so. If they want an exclusive program:
+Read `EXCLUSIVE.md` (`EXKLUSIV.md` is the German version, change both together). Ask whether the model goes to several sites or into an exclusive program, unless the user has said so. If they want an exclusive program:
 
 - Say that no other site is allowed during that time, including Printables and GitHub, and name the minimum time.
 - Check the model against the excluded types and say plainly what does not fit. If an AI assistant built or helped build the model, including in this session, say that the agreement excludes AI-generated models and that they should ask MakerWorld first.

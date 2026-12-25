@@ -42,8 +42,30 @@ for k,f in (('de','Beschreibung_DE.md'),('en','Description_EN.md')):
 shape=lambda x:re.findall('<(h2|ul|ol|li|p)>',x)
 if shape(D['de']['b'])!=shape(D['en']['b']): err.append('German and English differ in structure')
 if err: sys.exit('\n'.join(err))
+EXCL={'de':'''<details><summary>MakerWorld Exklusiv: vor dem Upload auf mehreren Seiten lesen</summary>
+<p><strong>Exklusiv und gleichzeitig auf Printables oder anderen Seiten geht nicht.</strong> Der Vertrag nennt keine Ausnahme für andere Plattformen.</p>
+<ul>
+<li><strong>Exclusive Model:</strong> mindestens 90 Tage, läuft danach weiter, bis du selbst austrittst. War das Modell schon woanders online, muss es dort vorher gelöscht sein.</li>
+<li><strong>14-Day Exclusive Launch:</strong> nur für Erstveröffentlichungen, endet nach 14 Tagen von selbst. Ab Tag 15 darfst du es auch woanders hochladen, wenn du nicht ins Exclusive-Model-Programm wechselst.</li>
+<li><strong>Nicht exklusiv:</strong> jederzeit auf allen Seiten erlaubt.</li>
+<li><strong>Voraussetzungen:</strong> mindestens 100 Drucke auf MakerWorld, volljährig, eigenes Druckprofil, mindestens ein Foto vom echten Druck, Standard Digital File License oder MakerWorld Exclusive License.</li>
+<li><strong>Ausgeschlossen:</strong> ganz oder teilweise mit KI erzeugte Modelle, Remixe mit wenig Änderung, V2 eines schon teilnehmenden Modells, flache oder einfache Modelle (z. B. Schlüsselanhänger, Untersetzer, Magnete, Lithophanien, Testmodelle), viele MakerLab-Modelle.</li>
+<li><strong>Bei Verstoß:</strong> Exklusiv-Punkte weg, im Wiederholungsfall Sperre.</li>
+</ul>
+<p>Stand 25.12.2026, ohne Gewähr. Es gilt der <a href="https://makerworld.com/en/exclusive-model-policy">Vertrag</a>, dazu die <a href="https://wiki.bambulab.com/en/makerworld/tutorials/exclusive-model-guideline">Richtlinie</a>.</p></details>''',
+'en':'''<details><summary>MakerWorld exclusive: read before you upload to several sites</summary>
+<p><strong>You cannot have an exclusive model on Printables or any other site at the same time.</strong> The agreement names no exempt platform.</p>
+<ul>
+<li><strong>Exclusive Model:</strong> at least 90 days, then it continues until you exit yourself. If the model was online elsewhere, remove it there first.</li>
+<li><strong>14-Day Exclusive Launch:</strong> first releases only, ends by itself after 14 days. From day 15 you may upload it elsewhere, unless you join the Exclusive Model program.</li>
+<li><strong>Not exclusive:</strong> allowed on all sites at any time.</li>
+<li><strong>Requirements:</strong> at least 100 prints on MakerWorld, legal age, your own print profile, at least one photo of the real print, Standard Digital File License or MakerWorld Exclusive License.</li>
+<li><strong>Excluded:</strong> models generated in whole or in part with AI, remixes with few changes, a V2 of a model that already takes part, flat or simple models (e.g. keychains, coasters, magnets, lithophanes, test models), many MakerLab models.</li>
+<li><strong>If you break the rules:</strong> you lose the exclusive points, and repeated cases can lead to a ban.</li>
+</ul>
+<p>As of 2026-12-25, without guarantee. The <a href="https://makerworld.com/en/exclusive-model-policy">agreement</a> applies, together with the <a href="https://wiki.bambulab.com/en/makerworld/tutorials/exclusive-model-guideline">guideline</a>.</p></details>'''}
 def sec(k,name):
-    d=D[k]; r=''
+    d=D[k]; r=EXCL[k]
     for i,(lab,v) in enumerate((('Titel',d['t']),('Kurzbeschreibung (Printables: Summary)',d['s']),('Tags für Printables',ptags(d['g'])))):
         r+=f'<section><div class="h"><h3>{lab}</h3><button data-c="{k}{i}">Kopieren</button></div><div class="box" id="{k}{i}">{html.escape(v,quote=False)}</div></section>'
     chips=''.join(f'<button class="tag" data-v="{html.escape(t.strip())}">{html.escape(t.strip())}</button>' for t in d['g'].split(','))
@@ -62,22 +84,11 @@ button:hover{background:#234257}button:focus-visible{outline:3px solid #e0a800;o
 nav button[aria-pressed=false]{background:#fff;color:#2f5673}nav{display:flex;gap:8px;margin-top:16px}
 section{margin-bottom:22px}section>p{margin:4px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#fff;color:#2f5673}.tag:hover{background:#dfe8ee}.tag.used{background:#d5dade;color:#56616a;border-color:#a9b3bb}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .box{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;overflow-wrap:anywhere}.text h2{font-size:19px;margin:22px 0 6px}
-details{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;margin-top:18px}summary{cursor:pointer;font-weight:600}a{color:#2f5673}
+details{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;margin-bottom:22px}summary{cursor:pointer;font-weight:600}a{color:#2f5673}
 </style></head><body>
 <header><h1>Upload-Texte für MakerWorld und Printables</h1>
 Sprache wählen, Feld kopieren, im Portal mit Strg+V einfügen. Überschriften, Listen und Fettdruck kommen mit.
-<nav><button data-l="en" aria-pressed="true">Englisch</button><button data-l="de" aria-pressed="false">Deutsch</button></nav>
-<details><summary>MakerWorld Exklusiv: vor dem Upload auf mehreren Seiten lesen</summary>
-<p><strong>Exklusiv und gleichzeitig auf Printables oder anderen Seiten geht nicht.</strong> Der Vertrag nennt keine Ausnahme für andere Plattformen.</p>
-<ul>
-<li><strong>Exclusive Model:</strong> mindestens 90 Tage, läuft danach weiter, bis du selbst austrittst. War das Modell schon woanders online, muss es dort vorher gelöscht sein.</li>
-<li><strong>14-Day Exclusive Launch:</strong> nur für Erstveröffentlichungen, endet nach 14 Tagen von selbst. Ab Tag 15 darfst du es auch woanders hochladen, wenn du nicht ins Exclusive-Model-Programm wechselst.</li>
-<li><strong>Nicht exklusiv:</strong> jederzeit auf allen Seiten erlaubt.</li>
-<li><strong>Voraussetzungen:</strong> mindestens 100 Drucke auf MakerWorld, volljährig, eigenes Druckprofil, mindestens ein Foto vom echten Druck, Standard Digital File License oder MakerWorld Exclusive License.</li>
-<li><strong>Ausgeschlossen:</strong> ganz oder teilweise mit KI erzeugte Modelle, Remixe mit wenig Änderung, V2 eines schon teilnehmenden Modells, flache oder einfache Modelle (z. B. Schlüsselanhänger, Untersetzer, Magnete, Lithophanien, Testmodelle), viele MakerLab-Modelle.</li>
-<li><strong>Bei Verstoß:</strong> Exklusiv-Punkte weg, im Wiederholungsfall Sperre.</li>
-</ul>
-<p>Stand 25.12.2026, ohne Gewähr. Es gilt der <a href="https://makerworld.com/en/exclusive-model-policy">Vertrag</a>, dazu die <a href="https://wiki.bambulab.com/en/makerworld/tutorials/exclusive-model-guideline">Richtlinie</a>.</p></details></header>
+<nav><button data-l="en" aria-pressed="true">Englisch</button><button data-l="de" aria-pressed="false">Deutsch</button></nav></header>
 '''+sec('en','')+sec('de','')+'''
 <script>
 document.addEventListener('click',e=>{
