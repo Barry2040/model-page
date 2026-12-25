@@ -34,6 +34,10 @@ To set your own defaults, create `LOCAL.md` in the skill folder. Git ignores it.
 - Printer for the 3MF: Bambu Lab A1 0.4 nozzle.
 ```
 
+## MakerWorld exclusive programs
+
+An exclusive model must not be available on any other site while it takes part, and models made with AI are excluded. See [EXCLUSIVE.md](EXCLUSIVE.md) before you upload to several sites.
+
 ## Use the scripts without Claude
 
 ```
@@ -73,6 +77,8 @@ Du schickst Bilder deines Modells oder rufst den Skill nach dem Bauen in SolidCr
 - auf Wunsch einem fertig geslicten 3MF, eine Platte pro Material. Du wählst aus den Druckern, die in deinem Bambu Studio hinterlegt sind.
 
 Der Skill lädt nichts hoch. Installation: Befehl oben ausführen, dann in Claude Code `/modellseite` eingeben. Eigene Vorgaben wie den Drucker schreibst du in `LOCAL.md` im Skill-Ordner. Die Datei bleibt auf deinem Rechner.
+
+**MakerWorld Exklusiv:** Solange ein Modell teilnimmt, darf es auf keiner anderen Seite stehen, auch nicht auf Printables. Mit KI erzeugte Modelle sind ausgeschlossen. Details stehen in [EXCLUSIVE.md](EXCLUSIVE.md) (Englisch), die Kurzfassung auf Deutsch in der Kopierseite.
 
 Schau dir das 3MF vor dem Veröffentlichen in Bambu Studio an.
 

@@ -22,6 +22,7 @@ class Build(unittest.TestCase):
         self.assertIn('deskmount groesse', page)
         self.assertIn('data-v="desk mount"', page)
         self.assertIn('Intro &amp; more.', page)
+        self.assertIn('makerworld.com/en/exclusive-model-policy', page)
 
     def test_bad(self):
         r, page = self.run_build(TEXT.format(t='x' * 51, s='Kurzbeschreibung'), TEXT.format(t='Mount', s='Summary') + '\nExtra\n')

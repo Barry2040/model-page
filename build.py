@@ -62,10 +62,22 @@ button:hover{background:#234257}button:focus-visible{outline:3px solid #e0a800;o
 nav button[aria-pressed=false]{background:#fff;color:#2f5673}nav{display:flex;gap:8px;margin-top:16px}
 section{margin-bottom:22px}section>p{margin:4px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#fff;color:#2f5673}.tag:hover{background:#dfe8ee}.tag.used{background:#d5dade;color:#56616a;border-color:#a9b3bb}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .box{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;overflow-wrap:anywhere}.text h2{font-size:19px;margin:22px 0 6px}
+details{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;margin-top:18px}summary{cursor:pointer;font-weight:600}a{color:#2f5673}
 </style></head><body>
 <header><h1>Upload-Texte für MakerWorld und Printables</h1>
 Sprache wählen, Feld kopieren, im Portal mit Strg+V einfügen. Überschriften, Listen und Fettdruck kommen mit.
-<nav><button data-l="en" aria-pressed="true">Englisch</button><button data-l="de" aria-pressed="false">Deutsch</button></nav></header>
+<nav><button data-l="en" aria-pressed="true">Englisch</button><button data-l="de" aria-pressed="false">Deutsch</button></nav>
+<details><summary>MakerWorld Exklusiv: vor dem Upload auf mehreren Seiten lesen</summary>
+<p><strong>Exklusiv und gleichzeitig auf Printables oder anderen Seiten geht nicht.</strong> Der Vertrag nennt keine Ausnahme für andere Plattformen.</p>
+<ul>
+<li><strong>Exclusive Model:</strong> mindestens 90 Tage, läuft danach weiter, bis du selbst austrittst. War das Modell schon woanders online, muss es dort vorher gelöscht sein.</li>
+<li><strong>14-Day Exclusive Launch:</strong> nur für Erstveröffentlichungen, endet nach 14 Tagen von selbst. Ab Tag 15 darfst du es auch woanders hochladen, wenn du nicht ins Exclusive-Model-Programm wechselst.</li>
+<li><strong>Nicht exklusiv:</strong> jederzeit auf allen Seiten erlaubt.</li>
+<li><strong>Voraussetzungen:</strong> mindestens 100 Drucke auf MakerWorld, volljährig, eigenes Druckprofil, mindestens ein Foto vom echten Druck, Standard Digital File License oder MakerWorld Exclusive License.</li>
+<li><strong>Ausgeschlossen:</strong> ganz oder teilweise mit KI erzeugte Modelle, Remixe mit wenig Änderung, V2 eines schon teilnehmenden Modells, flache oder einfache Modelle (z. B. Schlüsselanhänger, Untersetzer, Magnete, Lithophanien, Testmodelle), viele MakerLab-Modelle.</li>
+<li><strong>Bei Verstoß:</strong> Exklusiv-Punkte weg, im Wiederholungsfall Sperre.</li>
+</ul>
+<p>Stand 25.12.2026, ohne Gewähr. Es gilt der <a href="https://makerworld.com/en/exclusive-model-policy">Vertrag</a>, dazu die <a href="https://wiki.bambulab.com/en/makerworld/tutorials/exclusive-model-guideline">Richtlinie</a>.</p></details></header>
 '''+sec('en','')+sec('de','')+'''
 <script>
 document.addEventListener('click',e=>{

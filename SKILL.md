@@ -63,6 +63,15 @@ Make a sliced 3MF with Bambu Studio. If Bambu Studio is not installed, skip this
 4. Run `python <this skill's folder>/make_3mf.py job.json <preview folder>`. It arranges, slices and checks part count, position and errors.
 5. Look at the preview pictures and the reported supports and warnings. Tell the user print time and weight per plate.
 
-## 5. Build and check
+## 5. Exclusive on MakerWorld or several sites
+
+Read `EXCLUSIVE.md`. Ask whether the model goes to several sites or into an exclusive program, unless the user has said so. If they want an exclusive program:
+
+- Say that no other site is allowed during that time, including Printables and GitHub, and name the minimum time.
+- Check the model against the excluded types and say plainly what does not fit. If an AI assistant built or helped build the model, including in this session, say that the agreement excludes AI-generated models and that they should ask MakerWorld first.
+- Make sure that the remix text in the description matches the license.
+- Do not promise that a model will be accepted. If the page is reachable, compare the rules with the current agreement.
+
+## 6. Build and check
 
 Run `python <this skill's folder>/build.py <Upload folder>`. It checks title and summary length and that both languages have the same structure, and it writes `Texte_zum_Kopieren.html` with one copy button per tag for MakerWorld (entered one by one with Enter) and a separate tag field for Printables (space separated, no hyphens or umlauts). Fix what it reports, then link the page to the user and name open facts. Do not upload or publish anything.
