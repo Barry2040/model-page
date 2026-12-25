@@ -7,7 +7,7 @@ A [Claude Code](https://claude.com/claude-code) skill that prepares a 3D model f
 You send pictures of your model, or call the skill after building it in SolidCraft. You get an `Upload` folder with:
 
 - a German and an English description, checked for length and equal structure
-- `Texte_zum_Kopieren.html`, a page with copy buttons for title, summary, tags and formatted description
+- `Texte_zum_Kopieren.html`, a page with copy buttons for title, summary, tags and formatted description, and counters for the length limits
 - if you want one, a sliced Bambu Studio 3MF with one plate per material. You choose from the printers selected in your Bambu Studio.
 
 The skill does not upload anything. The copy page switches completely between German and English.
@@ -73,7 +73,7 @@ Ein Skill für Claude Code, der ein 3D-Modell für den Upload bei MakerWorld und
 Du schickst Bilder deines Modells oder rufst den Skill nach dem Bauen in SolidCraft auf. Du bekommst einen Ordner `Upload` mit:
 
 - Beschreibung auf Deutsch und Englisch, geprüft auf Länge und gleichen Aufbau
-- `Texte_zum_Kopieren.html` mit Kopierknöpfen für Titel, Kurzbeschreibung, Tags und formatierte Beschreibung
+- `Texte_zum_Kopieren.html` mit Kopierknöpfen für Titel, Kurzbeschreibung, Tags und formatierte Beschreibung, dazu Zähler für die Längengrenzen
 - auf Wunsch einem fertig geslicten 3MF, eine Platte pro Material. Du wählst aus den Druckern, die in deinem Bambu Studio hinterlegt sind.
 
 Der Skill lädt nichts hoch. Installation: Befehl oben ausführen, dann in Claude Code `/modellseite` eingeben. Eigene Vorgaben wie den Drucker schreibst du in `LOCAL.md` im Skill-Ordner. Die Datei bleibt auf deinem Rechner.

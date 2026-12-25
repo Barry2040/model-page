@@ -27,15 +27,16 @@ def ptags(g): # Printables: space separated, one plain word per tag
     return ' '.join(re.sub('[^a-z0-9]','',t) for t in g.split(','))
 D={}
 err=[]
+TITLE,SUMMARY,TAGS=50,119,10 # most that the sites accept
 for k,f in (('de','Beschreibung_DE.md'),('en','Description_EN.md')):
     s=(F/f).read_text(encoding='utf-8')
     if '\n---\n' not in s: sys.exit(f'{f}: line --- between head and body is missing')
     head,body=s.split('\n---\n',1)
     t=re.findall(r'^# (.+)',head,re.M); u=re.findall(r'\*\*(?:Kurzbeschreibung|Summary):\*\* (.+)',head); g=re.findall(r'\*\*Tags:\*\* (.+)',head)
     if not (len(t)==len(u)==len(g)==1): sys.exit(f'{f}: need one title, one summary and one tags line')
-    if len(t[0])>50: err.append(f'{f}: title has {len(t[0])} characters, max 50')
-    if len(u[0])>=120: err.append(f'{f}: summary has {len(u[0])} characters, must be under 120')
-    if len(g[0].split(','))>10: err.append(f'{f}: more than 10 tags')
+    if len(t[0])>TITLE: err.append(f'{f}: title has {len(t[0])} characters, max {TITLE}')
+    if len(u[0])>SUMMARY: err.append(f'{f}: summary has {len(u[0])} characters, max {SUMMARY}')
+    if len(g[0].split(','))>TAGS: err.append(f'{f}: more than {TAGS} tags')
     if max(len(x.strip()) for x in g[0].split(','))>100: err.append(f'{f}: a tag is over 100 characters')
     if 'TODO' in s: err.append(f'{f}: TODO left in text')
     D[k]=dict(t=t[0],s=u[0],g=g[0],b=conv(body))
@@ -70,27 +71,41 @@ UI={'de':dict(title='Upload-Texte für MakerWorld und Printables',intro='Sprache
 'en':dict(title='Upload texts for MakerWorld and Printables',intro='Choose a language, copy a field and paste it on the site with Ctrl+V. Headings, lists and bold text are kept.',
  t='Title',s='Summary',p='Tags for Printables',m='Tags for MakerWorld',mh='Click a tag, paste it on MakerWorld, press Enter. Used tags turn grey.',
  b='Description',copy='Copy',rich='Copy with formatting',ok='Copied',fail='Selected: press Ctrl+C')}
+def count(n,cap): return f'<span class="n">{n} / {cap}</span>' if cap else ''
 def sec(k):
     d=D[k]; u=UI[k]; r=EXCL[k]
-    for i,(lab,v) in enumerate(((u['t'],d['t']),(u['s'],d['s']),(u['p'],ptags(d['g'])))):
-        r+=f'<section><div class="h"><h2>{lab}</h2><button data-c="{k}{i}">{u["copy"]}</button></div><div class="box" id="{k}{i}">{html.escape(v,quote=False)}</div></section>'
+    for i,(lab,v,cap) in enumerate(((u['t'],d['t'],TITLE),(u['s'],d['s'],SUMMARY),(u['p'],ptags(d['g']),0))):
+        r+=f'<section><div class="h"><h2>{lab}</h2>{count(len(v),cap)}<button data-c="{k}{i}">{u["copy"]}</button></div><div class="box" id="{k}{i}">{html.escape(v,quote=False)}</div></section>'
     chips=''.join(f'<button class="tag" data-v="{html.escape(t.strip())}">{html.escape(t.strip())}</button>' for t in d['g'].split(','))
-    r+=f'<section><h2>{u["m"]}</h2><p>{u["mh"]}</p><div class="tags">{chips}</div></section>'
+    r+=f'<section><div class="h"><h2>{u["m"]}</h2>{count(len(d["g"].split(",")),TAGS)}</div><p>{u["mh"]}</p><div class="tags">{chips}</div></section>'
     r+=f'<section><div class="h"><h2>{u["b"]}</h2><button data-c="{k}b" data-rich>{u["rich"]}</button></div><div class="box text" id="{k}b">{d["b"]}</div></section>'
     return f'<main id="{k}" lang="{k}" data-ok="{u["ok"]}" data-fail="{u["fail"]}" hidden><h1>{u["title"]}</h1><p>{u["intro"]}</p>{r}</main>'
 page='''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Upload-Texte: MakerWorld und Printables</title>
 <style>
-body{font:16px/1.55 "Segoe UI",sans-serif;color:#1d252c;background:#eef1f4;margin:0}
-nav,main{max-width:780px;margin:auto;padding:20px}[hidden]{display:none}
-h1{font-size:26px;margin:0 0 8px}h2{font-size:15px;margin:0}main>p{margin:0 0 18px}
-button{font:600 14px "Segoe UI",sans-serif;padding:9px 16px;border:1px solid #2f5673;border-radius:6px;background:#2f5673;color:#fff;cursor:pointer}
-button:hover{background:#234257}button:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
-nav button[aria-pressed=false]{background:#fff;color:#2f5673}nav{display:flex;gap:8px;padding-bottom:0}
-section{margin-bottom:22px}section>p{margin:4px 0 10px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#fff;color:#2f5673}.tag:hover{background:#dfe8ee}.tag.used{background:#d5dade;color:#56616a;border-color:#a9b3bb}.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
-.box{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;overflow-wrap:anywhere}.text h2{font-size:19px;margin:22px 0 6px}
-details{background:#fff;border:1px solid #cfd7de;border-radius:6px;padding:12px 16px;margin-bottom:22px}summary{cursor:pointer;font-weight:600}a{color:#2f5673}
+:root{--bg:#f5f6f7;--card:#fff;--raised:#e9ebed;--line:#16191c1f;--text:#16191c;--soft:#4d545b;--mute:#626a72;--accent:#2f5673;--ease:140ms cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}[hidden]{display:none}
+body{font:16px/24px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg);margin:0}
+nav,main{max-width:760px;margin:auto;padding:0 20px}main{padding-bottom:64px}
+nav{display:flex;gap:4px;padding-top:24px}
+h1{font-size:28px;line-height:36px;font-weight:500;margin:24px 0 8px}
+h2{font-size:15px;line-height:24px;font-weight:600;margin:0}strong{font-weight:600}
+main>p,section>p{color:var(--soft);margin:0 0 12px}
+button{font-family:inherit;font-size:14px;line-height:20px;font-weight:500;min-height:36px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);cursor:pointer;transition:background-color var(--ease),border-color var(--ease),color var(--ease)}
+button:hover{background:var(--raised)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav button{border-color:transparent;background:none;color:var(--soft)}nav button[aria-pressed=true]{background:var(--raised);color:var(--text)}
+button[data-rich]{background:var(--accent);border-color:var(--accent);color:#fff}button[data-rich]:hover{background:#264961}
+details{border-block:1px solid var(--line);padding:12px 0;margin:24px 0 32px;color:var(--soft)}summary{cursor:pointer;color:var(--text)}a{color:var(--accent)}
+section{margin-bottom:32px}.h{display:flex;align-items:center;gap:12px;margin-bottom:8px}.h button{margin-left:auto}
+.n{font:12px/16px "Cascadia Mono",Consolas,monospace;color:var(--mute);white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-wrap:anywhere}
+.text{padding:24px 32px 32px}.text>:first-child{margin-top:0}.text>:last-child{margin-bottom:0}.text h2{font-size:20px;line-height:28px;margin:32px 0 8px}
+.text p{margin:8px 0}.text ul,.text ol,details ul{margin:8px 0;padding-left:24px}.text li,details li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag.used{background:var(--raised);color:var(--mute);border-color:transparent}
+@media(max-width:560px){.text{padding:16px 16px 24px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body>
 <nav><button data-l="en">English</button><button data-l="de">Deutsch</button></nav>
 '''+sec('en')+sec('de')+'''
@@ -114,7 +129,7 @@ document.addEventListener('click',e=>{
   const ok=document.execCommand('copy'); document.removeEventListener('copy',h);
   if(v&&ok){b.classList.add('used');return}
   if(!ok) getSelection().selectAllChildren(el);
-  const m=b.closest('main').dataset; b.textContent=ok?m.ok:m.fail; setTimeout(()=>b.textContent=old,1800);
+  const m=b.closest('main').dataset; b.style.minWidth=b.offsetWidth+'px'; b.textContent=ok?m.ok:m.fail; setTimeout(()=>b.textContent=old,1800);
 });
 </script></body></html>'''
 o=F/'Texte_zum_Kopieren.html'; o.write_text(page,encoding='utf-8'); print('OK',o)

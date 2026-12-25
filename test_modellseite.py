@@ -22,6 +22,8 @@ class Build(unittest.TestCase):
         self.assertIn('deskmount groesse', page)
         self.assertIn('data-v="desk mount"', page)
         self.assertIn('Intro &amp; more.', page)
+        for n in ('5 / 50', '6 / 50', '11 / 119', '2 / 10'):
+            self.assertIn(f'>{n}<', page)
         english = page.split('<main id="en"')[1].split('</main>')[0]
         for word in ('Kopieren', 'Beschreibung', 'Titel', 'Tags für'):
             self.assertNotIn(word, english)
