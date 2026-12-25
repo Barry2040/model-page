@@ -1,0 +1,25 @@
+{
+  "title": "Desk clamp mount",
+  "output": "desk_mount.3mf",
+  "printer": "Bambu Lab A2L 0.4 nozzle",
+  "process": "0.20mm Standard @BBL A2L",
+  "bed": "Textured PEI Plate",
+  "settings": {"wall_loops": "4", "sparse_infill_density": "20%", "sparse_infill_pattern": "gyroid"},
+  "plates": [
+    {
+      "name": "PETG",
+      "filament": "Generic PETG @BBL A2L",
+      "color": "#E8E8E8",
+      "parts": [
+        {"file": "bracket.stl", "settings": {"layer_height": "0.28"}},
+        {"file": "screw.stl", "count": 2, "settings": {"wall_loops": "5", "sparse_infill_density": "30%"}}
+      ]
+    },
+    {
+      "name": "TPU 95A",
+      "filament": "Generic TPU @BBL A2L",
+      "color": "#303030",
+      "parts": [{"file": "pad.stl", "count": 2, "settings": {"sparse_infill_density": "100%", "sparse_infill_pattern": "zig-zag"}}]
+    }
+  ]
+}
