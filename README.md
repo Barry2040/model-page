@@ -8,7 +8,7 @@ You send pictures of your model, or call the skill after building it in SolidCra
 
 - a German and an English description, checked for length and equal structure
 - `Texte_zum_Kopieren.html`, a page with copy buttons for title, summary, tags and formatted description
-- a sliced Bambu Studio 3MF with one plate per material
+- if you want one, a sliced Bambu Studio 3MF with one plate per material. You choose from the printers selected in your Bambu Studio.
 
 The skill does not upload anything. The copy page itself is in German.
 
@@ -18,7 +18,7 @@ The skill does not upload anything. The copy page itself is in German.
 - Python 3.9 or newer, no extra packages
 - Bambu Studio, only for the 3MF
 
-Tested on Windows 11 with Python 3.13, Bambu Studio 2.9.1 and the Bambu Lab A2L profiles. Printers with two nozzles are not supported. On other systems, set `BAMBU_STUDIO` to the program file and `BAMBU_PROFILES` to the folder that contains `machine`, `process` and `filament`. This is untested.
+Tested on Windows 11 with Python 3.13, Bambu Studio 2.9.1 and the profiles for the Bambu Lab A2L and A1. No test print was made. Printers with two nozzles are not supported. On other systems, set `BAMBU_STUDIO` to the program file and `BAMBU_PROFILES` to the folder that contains `machine`, `process` and `filament`. This is untested.
 
 ## Install
 
@@ -40,6 +40,8 @@ To set your own defaults, create `LOCAL.md` in the skill folder. Git ignores it.
 python build.py <Upload folder>
 python make_3mf.py job.json <preview folder>
 ```
+
+`python make_3mf.py --printers` lists the printers selected in Bambu Studio. `python make_3mf.py --profiles "<printer>"` lists the process and filament profiles for one of them.
 
 `build.py` reads `Beschreibung_DE.md` and `Description_EN.md`. The format is in [SKILL.md](SKILL.md).
 
@@ -68,7 +70,7 @@ Du schickst Bilder deines Modells oder rufst den Skill nach dem Bauen in SolidCr
 
 - Beschreibung auf Deutsch und Englisch, geprüft auf Länge und gleichen Aufbau
 - `Texte_zum_Kopieren.html` mit Kopierknöpfen für Titel, Kurzbeschreibung, Tags und formatierte Beschreibung
-- fertig geslictem 3MF für Bambu Studio, eine Platte pro Material
+- auf Wunsch einem fertig geslicten 3MF, eine Platte pro Material. Du wählst aus den Druckern, die in deinem Bambu Studio hinterlegt sind.
 
 Der Skill lädt nichts hoch. Installation: Befehl oben ausführen, dann in Claude Code `/modellseite` eingeben. Eigene Vorgaben wie den Drucker schreibst du in `LOCAL.md` im Skill-Ordner. Die Datei bleibt auf deinem Rechner.
 

@@ -1,10 +1,12 @@
 """Build and slice a Bambu Studio 3MF from STL files, one filament per plate.
 
 Usage: python make_3mf.py job.json [folder for preview pictures]
+       python make_3mf.py --printers             printers selected in Bambu Studio
+       python make_3mf.py --profiles "<printer>" matching process and filament profiles
 Job format: see README.md and example/job.json. Paths are relative to the job file.
 Environment: BAMBU_STUDIO (program file), BAMBU_PROFILES (folder with machine, process, filament).
 """
-import html, json, math, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
+import functools, html, json, math, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 EXE = pathlib.Path(os.environ.get('BAMBU_STUDIO') or r'C:\Program Files\Bambu Studio\bambu-studio.exe')
@@ -17,21 +19,46 @@ def profile_dir():
     return d if d.is_dir() else EXE.parent / 'resources/profiles/BBL'
 
 
+@functools.lru_cache
+def load_all(root, kind):
+    """Profiles by name: file names differ from the name when it contains a slash."""
+    out = {}
+    for f in sorted((root / kind).glob('*.json')):
+        d = json.loads(f.read_text(encoding='utf-8'))
+        out[d.get('name', f.stem)] = d
+    return out
+
+
 def flat(root, kind, name):
     """Resolve inherits and include: the command line only accepts complete profiles."""
-    f = root / kind / f'{name}.json'
-    if not f.is_file():
-        sys.exit(f'Profile not found: {f}')
-    d = json.loads(f.read_text(encoding='utf-8'))
+    d = load_all(root, kind).get(name)
+    if d is None:
+        sys.exit(f'Profile not found in {root / kind}: {name}')
     out = flat(root, kind, d['inherits']) if d.get('inherits') else {}
     for i in d.get('include', []):
-        t = json.loads((root / kind / f'{i}.json').read_text(encoding='utf-8'))
+        t = load_all(root, kind)[i]
         out.update({k: v for k, v in t.items() if k not in ('name', 'type', 'from', 'instantiation', 'setting_id')})
     out.update(d)
     out.pop('include', None)
     out.update(inherits='')
     out['from'] = 'system'
     return out
+
+
+def printers(conf, root):
+    """Printers ticked in Bambu Studio's printer selection, one entry per nozzle size."""
+    if not conf.is_file():
+        sys.exit(f'Bambu Studio settings not found: {conf}')
+    d, _ = json.JSONDecoder().raw_decode(conf.read_text(encoding='utf-8'))  # a checksum line follows the JSON
+    names = [f"{m['model']} {n} nozzle" for m in d.get('models', []) if m.get('vendor') == 'BBL'
+             for n in m.get('nozzle_diameter', '').replace('"', '').split(';') if n]
+    return [n for n in names if n in load_all(root, 'machine') and len(flat(root, 'machine', n)['nozzle_diameter']) == 1]
+
+
+def profiles(root, kind, printer):
+    """Selectable profiles that name this printer as compatible."""
+    return [n for n, d in load_all(root, kind).items() if d.get('instantiation') == 'true'
+            and printer in flat(root, kind, n).get('compatible_printers', [])]
 
 
 def plate_offset(i, n, width, depth):
@@ -185,6 +212,14 @@ def main(job_file, preview=None):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (2, 3):
+    args = sys.argv[1:]
+    if args == ['--printers']:
+        print('\n'.join(printers(pathlib.Path(os.environ.get('APPDATA', '')) / 'BambuStudio/BambuStudio.conf', profile_dir())))
+    elif len(args) == 2 and args[0] == '--profiles':
+        flat(profile_dir(), 'machine', args[1])
+        for kind in ('process', 'filament'):
+            print(f'{kind}:', *profiles(profile_dir(), kind, args[1]), sep='\n  ')
+    elif len(args) in (1, 2) and not args[0].startswith('-'):
+        main(*args)
+    else:
         sys.exit(__doc__)
-    main(*sys.argv[1:])

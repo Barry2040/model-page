@@ -44,6 +44,21 @@ class Make3mf(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 make_3mf.flat(p, 'machine', 'missing')
 
+    def test_printers_and_profiles(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            for f, v in {'machine/One 0.4 nozzle': {'nozzle_diameter': ['0.4']}, 'machine/Two 0.4 nozzle': {'nozzle_diameter': ['0.4', '0.4']},
+                         'filament/PA-PET @base': {'name': 'PA/PET', 'compatible_printers': ['One 0.4 nozzle']},
+                         'filament/PETG': {'inherits': 'PA/PET', 'instantiation': 'true'},
+                         'filament/Other': {'compatible_printers': ['Two 0.4 nozzle'], 'instantiation': 'true'}}.items():
+                (p / f).parent.mkdir(exist_ok=True)
+                (p / f'{f}.json').write_text(json.dumps(v), encoding='utf-8')
+            conf = p / 'BambuStudio.conf'
+            models = [{'vendor': 'BBL', 'model': m, 'nozzle_diameter': '0.2;0.4'} for m in ('One', 'Two')]
+            conf.write_text(json.dumps({'models': models}) + '\n# MD5 checksum 123\n', encoding='utf-8')
+            self.assertEqual(make_3mf.printers(conf, p), ['One 0.4 nozzle'])
+            self.assertEqual(make_3mf.profiles(p, 'filament', 'One 0.4 nozzle'), ['PETG'])
+
     def test_offsets(self):
         self.assertEqual([make_3mf.plate_offset(i, 3, 100, 50) for i in range(3)], [(0, 0), (120, 0), (0, -60)])
 

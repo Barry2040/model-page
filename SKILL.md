@@ -55,11 +55,11 @@ Two or three sentences: problem and solution.
 
 ## 4. 3MF for MakerWorld
 
-Make a sliced 3MF with Bambu Studio. Skip this step and say so if Bambu Studio is not installed.
+Make a sliced 3MF with Bambu Studio. If Bambu Studio is not installed, skip this step and say so.
 
-1. Use the printer the user names, or the one in `LOCAL.md`. If neither exists, ask.
+1. If the user has not already said so, ask whether they want a 3MF and for which printer. Get the choices with `python <this skill's folder>/make_3mf.py --printers`: it lists the printers selected in Bambu Studio. Offer them as a selection together with "No 3MF". Put the printer from `LOCAL.md` first, if there is one. With many entries, offer the 0.4 nozzle versions and name the other nozzle sizes in the question.
 2. Export every part as STL in print orientation to a temporary folder.
-3. Write a `job.json` like `example/job.json`: one plate per material, settings per part that match the print settings in the description. Use system filaments, not the user's own presets, because the file is public. Profile names are the file names in `%APPDATA%/BambuStudio/system/BBL/{machine,process,filament}`.
+3. Write a `job.json` like `example/job.json`: one plate per material, settings per part that match the print settings in the description. Use system filaments, not the user's own presets, because the file is public. Get the exact profile names with `make_3mf.py --profiles "<printer>"`. If the parts do not fit on one plate, split them over more plates.
 4. Run `python <this skill's folder>/make_3mf.py job.json <preview folder>`. It arranges, slices and checks part count, position and errors.
 5. Look at the preview pictures and the reported supports and warnings. Tell the user print time and weight per plate.
 
