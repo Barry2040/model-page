@@ -28,6 +28,10 @@ Input: pictures of the model, optionally a STEP or SolidCraft file and notes. Ou
 
 **Tags:** eight to ten (MakerWorld allows 10), comma separated, most important first
 
+**Kategorie:** group > category from `CATEGORIES.md` (English file: **Category:**)
+
+**Boost:** text for the "Boost Me" box on MakerWorld, one paragraph
+
 ---
 
 Two or three sentences: problem and solution.
@@ -39,10 +43,25 @@ Two or three sentences: problem and solution.
 ## Montage / Assembly
 ## Bitte beachten / Please note
 ## Zu den Fotos / About the photos
+
+---
+
+# Title of print profile 1
+
+Description of print profile 1
+
+# Title of print profile 2
+
+Description of print profile 2
 ```
 
 - Leave out sections that have no content. Supported Markdown: `##`, `-`, `1.`, `**bold**`, tables (they become lists) and paragraphs.
 - Plain, concrete wording, no advertising phrases. The English text is written naturally, not word for word.
+- MakerWorld requires one category. Pick it from `CATEGORIES.md` by what people use the model for, not by its shape or how it was made. Prefer a specific category over "Other". Tell the user the choice with a one-line reason, and name a second one if it is close. For a model that is already online, compare it with the current category and say whether to change it.
+- Boost text: two to four short sentences that fit this model, friendly and personal. Name what a boost helps with, invite people to post a make, and say thanks. Promise nothing in return and do not offer to trade boosts, MakerWorld penalizes that. Do not repeat the boost request in the description. Leave the line out only if the user does not want it.
+- MakerWorld has its own title and description for every print profile. Write one block per profile after a second `---` line, in the same order in both files. Leave the second `---` out if there is no profile.
+  - Title: what sets this profile apart (printer or size, number of plates, layer height), not the file name and not the model title again.
+  - Description: two or three sentences or a short list with which printers it is for, what is on each plate, material and colors, supports, and what to watch out for. Take the values from the 3MF or the existing profile page. Do not repeat the model description.
 - State how often each file must be printed.
 - For accessories to a branded product, end with a line that it is unofficial.
 - In the photo section, name edits to the pictures, differences from the released files and visible things that are not included.
@@ -62,6 +81,7 @@ Make a sliced 3MF with Bambu Studio. If Bambu Studio is not installed, skip this
 3. Write a `job.json` like `example/job.json`: one plate per material, settings per part that match the print settings in the description. Use system filaments, not the user's own presets, because the file is public. Get the exact profile names with `make_3mf.py --profiles "<printer>"`. If the parts do not fit on one plate, split them over more plates.
 4. Run `python <this skill's folder>/make_3mf.py job.json <preview folder>`. It arranges, slices and checks part count, position and errors.
 5. Look at the preview pictures and the reported supports and warnings. Tell the user print time and weight per plate.
+6. Check that the print profile block in both text files matches this 3MF.
 
 ## 5. Exclusive on MakerWorld or several sites
 

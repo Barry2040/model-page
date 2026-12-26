@@ -33,6 +33,9 @@
 | 🔢 **Zähler** | Zeigt, wie viel Platz bei Titel, Kurzbeschreibung und Tags noch ist. Ist etwas zu lang, gibt es eine Fehlermeldung |
 | 🏷️ **Tags für beide Portale** | Printables: alle in einem Feld, mit Leerzeichen getrennt. MakerWorld: ein Knopf pro Tag |
 | 🖨️ **Fertiges 3MF** | *Optional.* Eine Platte pro Material, Einstellungen pro Teil, angeordnet und gesliced mit Bambu Studio. Du wählst aus den Druckern, die in deinem Bambu Studio hinterlegt sind |
+| 🗂️ **Kategorie** | Schlägt die passende MakerWorld-Kategorie vor, geprüft gegen die [Kategorienliste](CATEGORIES.md) |
+| 🚀 **Boost-Text** | Ein zum Modell passender Text für das Feld „Boost Me“ auf MakerWorld |
+| 🧾 **Texte für Druckprofile** | Eigener Titel und eigene Beschreibung für jedes Druckprofil auf MakerWorld, ebenfalls mit Kopierknöpfen |
 | 🔒 **Exklusiv-Hinweis** | Erklärt, was bei MakerWorld Exklusiv erlaubt ist, wenn du auch auf anderen Seiten hochladen willst |
 | 🙈 **Blick auf Privates** | Der Skill achtet auf Zimmer, Gesichter und Adressen in deinen Bildern und weist dich darauf hin |
 
@@ -121,6 +124,7 @@ SKILL.md              Anleitung, nach der Claude arbeitet
 build.py              prüft die Texte und baut die Kopierseite
 make_3mf.py           baut und sliced das 3MF mit Bambu Studio
 EXKLUSIV.md           Regeln für MakerWorld Exklusiv (EXCLUSIVE.md: Englisch)
+CATEGORIES.md         Kategorien von MakerWorld, Deutsch und Englisch
 example/              Beispieltexte und Beispiel für eine Job-Datei
 docs/                 Banner und Screenshots
 test_model_page.py    Tests, brauchen kein Bambu Studio

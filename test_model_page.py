@@ -3,14 +3,18 @@ import json, pathlib, subprocess, sys, tempfile, unittest
 import make_3mf
 
 HERE = pathlib.Path(__file__).parent
-TEXT = '# {t}\n\n**{s}:** Short text.\n\n**Tags:** desk mount, Größe\n\n---\n\nIntro & more.\n\n## Parts\n\n- **One**: two\n'
+TEXT = '# {t}\n\n**{s}:** Short text.\n\n**Tags:** desk mount, Größe\n\n**Category:** Tools > Organizers\n\n---\n\nIntro & more.\n\n## Parts\n\n- **One**: two\n'
+
+
+def german(text):
+    return text.replace('**Category:** Tools > Organizers', '**Kategorie:** Werkzeuge > Organisatoren')
 
 
 class Build(unittest.TestCase):
     def run_build(self, de, en):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d)
-            (p / 'Beschreibung_DE.md').write_text(de, encoding='utf-8')
+            (p / 'Beschreibung_DE.md').write_text(german(de), encoding='utf-8')
             (p / 'Description_EN.md').write_text(en, encoding='utf-8')
             r = subprocess.run([sys.executable, HERE / 'build.py', d], capture_output=True, text=True)
             f = p / 'Texte_zum_Kopieren.html'
@@ -35,6 +39,38 @@ class Build(unittest.TestCase):
         self.assertIn('max 50', r.stderr)
         self.assertIn('differ in structure', r.stderr)
         self.assertEqual(page, '')
+
+    def test_category_and_boost(self):
+        de, en = TEXT.format(t='Halter', s='Kurzbeschreibung'), TEXT.format(t='Mount', s='Summary')
+        cat = '**Category:** Tools > Organizers'
+        boost = cat + '\n\n**Boost:** Like & boost.'
+        r, page = self.run_build(de, en)
+        self.assertIn('>Werkzeuge &gt; Organisatoren<', page)
+        self.assertIn('>Tools &gt; Organizers<', page)
+        self.assertNotIn('Boost text', page)
+        r, page = self.run_build(de.replace(cat, boost), en.replace(cat, boost))
+        self.assertIn('id="eno">Like &amp; boost.<', page)
+        self.assertIn('id="deo">Like &amp; boost.<', page)
+        for new, msg in (('', 'need one category'), ('**Category:** Tools > Nope', 'not in CATEGORIES.md'),
+                         ('**Category:** Household > Office', 'different categories'), (boost, 'Only one language')):
+            with self.subTest(msg=msg):
+                r, page = self.run_build(de, en.replace(cat, new))
+                self.assertIn(msg, r.stderr)
+                self.assertEqual(page, '')
+
+    def test_print_profiles(self):
+        de, en = TEXT.format(t='Halter', s='Kurzbeschreibung'), TEXT.format(t='Mount', s='Summary')
+        one = '\n---\n\n# A1 & mini\n\n4 plates.\n'
+        two = one + '\n# Big\n\n- 2 plates\n'
+        r, page = self.run_build(de + two, en + two)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for s in ('id="ent1">A1 &amp; mini<', 'id="enp1"><p>4 plates.</p><', 'id="dep2"><ul><li>2 plates</li></ul><', 'Druckprofil 2: Titel'):
+            self.assertIn(s, page)
+        for d, e, msg in ((two, one, 'differ in structure'), ('\n---\n\nno title\n',) * 2 + ('needs a # title',), ('\n---\n\n# Empty\n',) * 2 + ('has no description',)):
+            with self.subTest(msg=msg):
+                r, page = self.run_build(de + d, en + e)
+                self.assertIn(msg, r.stderr)
+                self.assertEqual(page, '')
 
 
 class Make3mf(unittest.TestCase):
